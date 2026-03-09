@@ -1,0 +1,137 @@
+================================================================================
+  WINDOWS QUICK FIX - Maven Not Recognized in PowerShell
+================================================================================
+
+PROBLEM: You see this error in PowerShell:
+  "mvn : The term 'mvn' is not recognized as the name of a cmdlet..."
+
+BUT: Maven works fine in Command Prompt (CMD)
+
+================================================================================
+  SOLUTION 1: USE COMMAND PROMPT (EASIEST - 30 SECONDS)
+================================================================================
+
+1. Press: Win + R
+2. Type: cmd
+3. Press: Enter
+4. Navigate to your project:
+   cd C:\Users\acer\path\to\subscription-management-system
+
+5. Start backend:
+   cd phase2-backend
+   start-backend.cmd
+
+6. Open NEW Command Prompt (repeat steps 1-4)
+
+7. Start frontend:
+   cd phase3-frontend
+   start-frontend.cmd
+
+8. Open browser:
+   http://localhost:3000
+
+DONE! ✓
+
+================================================================================
+  SOLUTION 2: FIX POWERSHELL (PERMANENT - 2 MINUTES)
+================================================================================
+
+1. Find your Maven path in CMD:
+   echo %MAVEN_HOME%
+   
+   Example output: C:\Program Files\apache-maven-3.9.13
+
+2. Open PowerShell AS ADMINISTRATOR:
+   - Right-click PowerShell icon
+   - Select "Run as administrator"
+
+3. Run this command (replace with YOUR Maven path):
+   [Environment]::SetEnvironmentVariable("Path", $env:Path + ";C:\Program Files\apache-maven-3.9.13\bin", "User")
+
+4. Close ALL PowerShell windows
+
+5. Open NEW PowerShell window
+
+6. Test:
+   mvn --version
+
+7. If it works, you're done! Now you can use PowerShell for everything.
+
+================================================================================
+  SOLUTION 3: USE HELPER SCRIPTS (NO MAVEN NEEDED - 1 MINUTE)
+================================================================================
+
+We've included scripts that work in both CMD and PowerShell:
+
+Terminal 1:
+  cd phase2-backend
+  start-backend.cmd
+
+Terminal 2:
+  cd phase3-frontend
+  start-frontend.cmd
+
+The scripts will check everything and show helpful errors if something is wrong.
+
+================================================================================
+  WHY DOES THIS HAPPEN?
+================================================================================
+
+Maven is installed and added to Windows PATH using %MAVEN_HOME%\bin
+
+CMD automatically expands %MAVEN_HOME% to the actual path.
+PowerShell does NOT automatically expand %MAVEN_HOME%.
+
+So Maven works in CMD but not in PowerShell.
+
+================================================================================
+  VERIFY YOUR SETUP
+================================================================================
+
+In CMD, these should all work:
+  java -version     → Should show Java 17 or higher
+  mvn --version     → Should show Maven 3.9.13 or similar
+  mysql --version   → Should show MySQL 8.0 or higher
+  python --version  → Should show Python 3.x
+
+If any don't work, see WINDOWS_SETUP.md for detailed installation guides.
+
+================================================================================
+  NEED MORE HELP?
+================================================================================
+
+Full guides available:
+  - START_HERE.md ................. Complete getting started guide
+  - WINDOWS_SETUP.md .............. Detailed Windows setup
+  - QUICK_START.md ................ 5-minute quick start
+  - phase2-backend/TROUBLESHOOTING.md ... Backend issues
+
+================================================================================
+  QUICK TEST
+================================================================================
+
+After fixing, test that everything works:
+
+1. Start MySQL:
+   net start MySQL80
+
+2. Start backend (in CMD or fixed PowerShell):
+   cd phase2-backend
+   mvn spring-boot:run
+
+3. Wait for: "Subscription Management Backend Started"
+
+4. Open new terminal, start frontend:
+   cd phase3-frontend
+   python -m http.server 3000
+
+5. Open browser:
+   http://localhost:3000
+
+6. Try creating a subscription!
+
+================================================================================
+
+REMEMBER: The easiest solution is to just use CMD instead of PowerShell!
+
+================================================================================
